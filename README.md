@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Scatola delle decisioni discutibili
 
-## Getting Started
+Un oracolo scortese: prende decisioni al posto tuo, blocca gli impulsi e
+seppellisce i rimuginii nel **Cimitero delle pessime decisioni**. Se provi a
+riesumare un pensiero già sepolto, la Scatola ti accusa di scavare.
 
-First, run the development server:
+Web application (Next.js 16 · React 19 · Tailwind 4 · TypeScript), local-first:
+nessun backend, nessun account, nessuna AI. I dati restano nel browser.
+La stessa logica alimenterà un giorno lo schermo del dispositivo fisico.
+
+## Getting started
+
+Package manager: **pnpm**.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Apri [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Development server (Turbopack) |
+| `pnpm build` | Production build |
+| `pnpm start` | Serve the production build |
+| `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm lint` | ESLint, including the `core/` boundary rule |
+| `pnpm test` | Vitest, both projects (`core` in Node, `ui` in jsdom) |
+| `pnpm test:watch` | Vitest in watch mode |
 
-## Learn More
+## Layout
 
-To learn more about Next.js, take a look at the following resources:
+| Directory | Role |
+| --- | --- |
+| `app/` | Next routes. Thin: they compose UI and own no logic |
+| `core/` | Pure domain. No React, no Next, no I/O — enforced by lint |
+| `engine/` | Use cases, with ports injected |
+| `persistence/` | Browser-storage adapters, envelope schema and migrations |
+| `ui/` | Screens (device-grade), simulator shell, dashboard, React state |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [docs/product-spec.md](docs/product-spec.md) — objective, flows, requirements, non-goals, acceptance criteria
+- [docs/technical-spec.md](docs/technical-spec.md) — architecture, contracts, persistence, matching, testing strategy
+- [docs/roadmap.md](docs/roadmap.md) — milestones, tasks, verification
+- [docs/reference/](docs/reference/) — the original planning document, kept as historical input
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Current state: **M0 complete** (foundation, theme and verification harness).

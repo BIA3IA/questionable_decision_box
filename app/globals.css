@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * One fixed theme: matte black, purple glow, terminal-oracle (technical-spec §8).
+ * There is deliberately no light mode and no `prefers-color-scheme` branch — a
+ * theme nobody can switch is also a theme with no flash before hydration.
+ *
+ * Contrast against --color-void, measured: ash 11.9:1, bone 18.2:1,
+ * glow 5.2:1, rot-bright 10.7:1 — all above the 4.5:1 floor (R15).
+ * glow-dim (2.3:1) and rot (2.0:1) are BELOW it: borders, fills and glow only,
+ * never text.
+ *
+ * `static` because this is a design-system palette: without it Tailwind emits
+ * only the tokens some utility already references, and a hand-written effect
+ * reaching for `var(--color-rot-bright)` would silently resolve to nothing.
+ */
+@theme static {
+  --color-void: #050505;
+  --color-slab: #0d0b10;
+  --color-glow: #a855f7;
+  --color-glow-dim: #6b21a8;
+  --color-ash: #c9c4d1;
+  --color-bone: #f4f1f6;
+  --color-rot: #7f1d1d;
+  --color-rot-bright: #fca5a5;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --animate-glow-pulse: glow-pulse 3.2s ease-in-out infinite;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes glow-pulse {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
   }
 }
 
+/* `inline` so the next/font variables resolve where the utilities are used. */
+@theme inline {
+  --font-terminal: var(--font-geist-mono), ui-monospace, monospace;
+  --font-carved: var(--font-cinzel), Georgia, serif;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-void);
+  color: var(--color-ash);
+  font-family: var(--font-terminal);
 }

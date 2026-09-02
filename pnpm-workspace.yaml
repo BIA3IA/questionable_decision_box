@@ -1,0 +1,6 @@
+# pnpm 11 keeps its settings here, not in package.json.
+# unrs-resolver is the native resolver behind eslint-import-resolver-typescript,
+# pulled in transitively by eslint-config-next. Its install script selects the
+# platform-specific napi binding; without it `pnpm lint` cannot resolve imports.
+allowBuilds:
+  unrs-resolver: true
